@@ -39,6 +39,13 @@ class ImapMailClient
         $encodedFolder = $this->encodeFolderName($folder);
         $connectionString = sprintf('{%s:%d%s}%s', $this->host, $this->port, $flags, $encodedFolder);
 
+        // Set timeouts for connection and reading to avoid hanging on network drops
+        if (function_exists('imap_timeout')) {
+            imap_timeout(IMAP_OPENTIMEOUT, 30);
+            imap_timeout(IMAP_READTIMEOUT, 30);
+            imap_timeout(IMAP_WRITETIMEOUT, 30);
+        }
+
         // Turn off PHP errors temporarily to catch connection failure clean
         $oldErrorReporting = error_reporting(0);
         
