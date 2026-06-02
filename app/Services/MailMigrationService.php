@@ -140,19 +140,44 @@ class MailMigrationService
 
                     foreach ($chunk as $uid) {
                         try {
-                            $messageId = $this->sourceClient->getMessageIdByUid($uid);
+                            // 1. Fast local skip check by UID (0 network requests!)
+                            $existsByUid = MailMigrationLog::where('account_id', $account->id)
+                                ->where('folder', $folder)
+                                ->where('source_uid', $uid)
+                                ->where('status', 'success')
+                                ->exists();
 
-                            // Check duplicate
-                            if ($this->shouldSkip($account, $folder, $uid, $messageId)) {
-                                $this->writeLog($account, $folder, $uid, $messageId, 'skipped');
+                            if ($existsByUid) {
+                                $this->writeLog($account, $folder, $uid, null, 'skipped');
                                 $account->increment('skipped_messages');
                                 continue;
                             }
 
-                            // Fetch raw RFC822 message
+                            // 2. Fetch raw RFC822 message (1 network request)
                             $rawMessage = $this->sourceClient->getRawMessageByUid($uid);
                             
-                            // Append message to target folder
+                            // Extract Message-ID locally in PHP from raw headers to save a network request
+                            $messageId = null;
+                            if (preg_match('/^Message-ID:\s*(<[^>]+>)/mi', $rawMessage, $matches)) {
+                                $messageId = trim($matches[1]);
+                            }
+
+                            // 3. Fallback local skip check by Message-ID (0 network requests!)
+                            if ($messageId) {
+                                $existsByMsgId = MailMigrationLog::where('account_id', $account->id)
+                                    ->where('folder', $folder)
+                                    ->where('message_id', $messageId)
+                                    ->where('status', 'success')
+                                    ->exists();
+
+                                if ($existsByMsgId) {
+                                    $this->writeLog($account, $folder, $uid, $messageId, 'skipped');
+                                    $account->increment('skipped_messages');
+                                    continue;
+                                }
+                            }
+                            
+                            // 4. Append message to target folder (1 network request)
                             $appended = $this->targetClient->appendRawMessage($targetFolder, $rawMessage);
 
                             if ($appended) {
