@@ -142,7 +142,7 @@
                             </a>
                             @if($account->started_at)
                                 <div class="text-secondary small mt-1" style="font-size: 0.75rem;">
-                                    Ran {{ $account->started_at->diffForHumans() }}
+                                    Run {{ $account->started_at->diffForHumans() }}
                                 </div>
                             @endif
                         </td>
