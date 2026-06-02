@@ -61,25 +61,25 @@
     <!-- Counters Row -->
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-3">
-            <div class="p-3 bg-white bg-opacity-5 rounded-3 border border-secondary border-opacity-10 text-center">
+            <div class="p-3 rounded-3 border border-secondary border-opacity-10 text-center" style="background: rgba(255, 255, 255, 0.05);">
                 <div class="text-secondary small">Total Accounts</div>
                 <div class="h3 mb-0 text-white mt-1 fw-bold">{{ $batch->total_accounts }}</div>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="p-3 bg-white bg-opacity-5 rounded-3 border border-secondary border-opacity-10 text-center">
+            <div class="p-3 rounded-3 border border-secondary border-opacity-10 text-center" style="background: rgba(255, 255, 255, 0.05);">
                 <div class="text-secondary small">Completed Accounts</div>
                 <div class="h3 mb-0 text-success mt-1 fw-bold">{{ $batch->completed_accounts }}</div>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="p-3 bg-white bg-opacity-5 rounded-3 border border-secondary border-opacity-10 text-center">
+            <div class="p-3 rounded-3 border border-secondary border-opacity-10 text-center" style="background: rgba(255, 255, 255, 0.05);">
                 <div class="text-secondary small">Failed Accounts</div>
                 <div class="h3 mb-0 text-danger mt-1 fw-bold">{{ $batch->failed_accounts }}</div>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="p-3 bg-white bg-opacity-5 rounded-3 border border-secondary border-opacity-10 text-center">
+            <div class="p-3 rounded-3 border border-secondary border-opacity-10 text-center" style="background: rgba(255, 255, 255, 0.05);">
                 <div class="text-secondary small">Messages Migrated</div>
                 <div class="h3 mb-0 text-indigo mt-1 fw-bold">{{ number_format($batch->migrated_messages) }}</div>
             </div>

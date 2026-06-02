@@ -70,25 +70,25 @@
             
             <div class="row g-3 mb-4">
                 <div class="col-6 col-md-3">
-                    <div class="p-3 bg-white bg-opacity-5 rounded-3 border border-secondary border-opacity-10 text-center">
+                    <div class="p-3 rounded-3 border border-secondary border-opacity-10 text-center" style="background: rgba(255, 255, 255, 0.05);">
                         <div class="text-secondary small">Total Scanned</div>
                         <div class="h3 mb-0 text-white mt-1 fw-bold">{{ number_format($account->total_messages) }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="p-3 bg-white bg-opacity-5 rounded-3 border border-secondary border-opacity-10 text-center">
+                    <div class="p-3 rounded-3 border border-secondary border-opacity-10 text-center" style="background: rgba(255, 255, 255, 0.05);">
                         <div class="text-secondary small">Copied</div>
                         <div class="h3 mb-0 text-success mt-1 fw-bold">{{ number_format($account->migrated_messages) }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="p-3 bg-white bg-opacity-5 rounded-3 border border-secondary border-opacity-10 text-center">
+                    <div class="p-3 rounded-3 border border-secondary border-opacity-10 text-center" style="background: rgba(255, 255, 255, 0.05);">
                         <div class="text-secondary small">Skipped (Duplicate)</div>
                         <div class="h3 mb-0 text-secondary mt-1 fw-bold">{{ number_format($account->skipped_messages) }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="p-3 bg-white bg-opacity-5 rounded-3 border border-secondary border-opacity-10 text-center">
+                    <div class="p-3 rounded-3 border border-secondary border-opacity-10 text-center" style="background: rgba(255, 255, 255, 0.05);">
                         <div class="text-secondary small">Failed</div>
                         <div class="h3 mb-0 text-danger mt-1 fw-bold">{{ number_format($account->failed_messages) }}</div>
                     </div>

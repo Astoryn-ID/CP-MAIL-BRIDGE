@@ -291,6 +291,8 @@ class MailMigrationService
             'failed_messages' => $failed,
             'skipped_messages' => $skipped,
         ]);
+
+        $this->updateBatchProgress($account->batch);
     }
 
     /**
