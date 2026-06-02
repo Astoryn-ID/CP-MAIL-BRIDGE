@@ -152,9 +152,6 @@ class MailMigrationService
                             // Fetch raw RFC822 message
                             $rawMessage = $this->sourceClient->getRawMessageByUid($uid);
                             
-                            // Reconnect target
-                            $this->targetClient->reconnect($targetFolder);
-                            
                             // Append message to target folder
                             $appended = $this->targetClient->appendRawMessage($targetFolder, $rawMessage);
 
